@@ -1,0 +1,766 @@
+{
+    "version": 4,
+    "package": "admin-help",
+    "scenarios": {
+        "default": {
+            "source": {
+                "ref": "origin/main",
+                "commit": "921ee83df31e42dd3f764dd9a2cb6279a3be0691",
+                "providers": {
+                    "Providers/AdminHelpServiceProvider.php": "6c1484202975c30a74895a51f7821598f1d44f4b3c052addb7733938a4cef8a2"
+                },
+                "configure": null
+            },
+            "disabledContributions": [],
+            "surfaces": {
+                "bindings": {
+                    "Capell\\AdminHelp\\Support\\AdminHelpRegistry": {
+                        "concrete": [
+                            "<package>/src/Providers/AdminHelpServiceProvider.php",
+                            "static Capell\\AdminHelp\\Providers\\AdminHelpServiceProvider():Capell\\AdminHelp\\Support\\AdminHelpRegistry source=bd160abbcb1e8ba3696e8ef77517d165",
+                            []
+                        ],
+                        "shared": true
+                    }
+                },
+                "config-values": {
+                    "app.providers": [
+                        "Capell\\AdminHelp\\Providers\\AdminHelpServiceProvider"
+                    ]
+                },
+                "manifest-health": [
+                    [
+                        "admin-help.package-health",
+                        "Capell\\AdminHelp\\Health\\AdminHelpHealthCheck"
+                    ]
+                ],
+                "registries": {
+                    "Capell\\AdminHelp\\Support\\AdminHelpRegistry": {
+                        "items": {
+                            "filament.admin.pages.analytics-dashboard": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Choose the period or site you want to review.",
+                                    "summary": "Review available information about your site\u2019s visitors. Figures depend on the data available.",
+                                    "title": "Analytics"
+                                }
+                            ],
+                            "filament.admin.pages.capell-dashboard": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Choose an item to review or continue your work.",
+                                    "summary": "See the work and site information available to you. Some items may need your attention.",
+                                    "title": "Dashboard"
+                                }
+                            ],
+                            "filament.admin.pages.extensions": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Review an extension and its details before making changes.",
+                                    "summary": "Manage features added to Capell. Changing an extension can affect its features and data.",
+                                    "title": "Extensions"
+                                }
+                            ],
+                            "filament.admin.pages.recently-deleted": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Choose an item and review the available actions.",
+                                    "summary": "Review items that were removed. Some items may be available to restore.",
+                                    "title": "Recently deleted"
+                                }
+                            ],
+                            "filament.admin.pages.settings": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Settings that apply to the whole admin or site, such as the site name, languages and email details.",
+                                                "question": "What can I change here?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Some settings change what visitors see straight away. Read the description under each setting before you save.",
+                                                "question": "Will a change affect visitors?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Set the value back to what it was and save. Make a note of the old value before you change anything important.",
+                                                "question": "How do I undo a settings change?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Your role decides which settings you can change. Ask the site owner if you need one that is hidden.",
+                                                "question": "Why can I not see some settings?"
+                                            }
+                                        ]
+                                    ],
+                                    "docsUrl": null,
+                                    "nextAction": "Open a settings section and review it before saving.",
+                                    "summary": "Review settings for the admin and site. Some changes affect everyone using them.",
+                                    "title": "Settings"
+                                }
+                            ],
+                            "filament.admin.pages.site-health": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Open a check to see the next step.",
+                                    "summary": "Review checks that may need attention. An unresolved issue can affect your site.",
+                                    "title": "Site health"
+                                }
+                            ],
+                            "filament.admin.pages.sitemap": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Check the site and its listed pages.",
+                                    "summary": "Review the pages listed for search engines. The list helps them discover your site.",
+                                    "title": "Sitemap"
+                                }
+                            ],
+                            "filament.admin.pages.upgrade": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Read the guidance before starting an upgrade.",
+                                    "summary": "Review available upgrade information. Upgrades can change how your site works.",
+                                    "title": "Upgrade"
+                                }
+                            ],
+                            "filament.admin.resources.activities.index": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Find an activity entry to review its details.",
+                                    "summary": "Review recorded changes. This can help you understand what happened and when.",
+                                    "title": "Activity"
+                                }
+                            ],
+                            "filament.admin.resources.blueprints.index": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Choose a blueprint to review its fields.",
+                                    "summary": "Manage the templates that define content fields. Changes can affect the editing form.",
+                                    "title": "Blueprints"
+                                }
+                            ],
+                            "filament.admin.resources.languages.index": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Choose a language to review its settings.",
+                                    "summary": "Manage languages available to your sites. Changes can affect translated content and addresses.",
+                                    "title": "Languages"
+                                }
+                            ],
+                            "filament.admin.resources.layouts.index": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Choose a layout to review it.",
+                                    "summary": "Manage the arrangements used to display pages. Changes can affect every page using a layout.",
+                                    "title": "Layouts"
+                                }
+                            ],
+                            "filament.admin.resources.media.index": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Select Upload and choose the file. You can then use it on any page.",
+                                                "question": "How do I add an image or file?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Open the image and fill in the alternative text with a short description of what it shows. Mark it decorative if it adds nothing to the page.",
+                                                "question": "How do I describe an image for people who cannot see it?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Open the file. The usage list shows every page and layout that uses it, so you can check before changing it.",
+                                                "question": "How do I see where a file is used?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Check the usage list first. If you remove a file that pages still use, those pages show a gap until you choose another file.",
+                                                "question": "Can I delete a file that pages use?"
+                                            }
+                                        ]
+                                    ],
+                                    "docsUrl": null,
+                                    "nextAction": "Choose a file to check its details and usage.",
+                                    "summary": "Find images and files used on your site. Removing a file can affect pages that use it.",
+                                    "title": "Media"
+                                }
+                            ],
+                            "filament.admin.resources.pages.edit": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Edit the content, then select Preview to check it. Visitors see your changes only after you publish.",
+                                                "question": "How do I change what visitors see?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Select Publish now, or choose Schedule to publish at a set date and time.",
+                                                "question": "How do I publish my changes?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Edit the page address under the title. Unless automatic redirects are turned off for your site, Capell adds a redirect from the old address so existing links still reach this page.",
+                                                "question": "How do I change the page\u2019s web address?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Select Revisions at the top of the page, choose the version you want and restore it. Your current version is kept in the list too.",
+                                                "question": "How do I get back an earlier version?"
+                                            }
+                                        ]
+                                    ],
+                                    "docsUrl": null,
+                                    "nextAction": "Review your changes and preview the page before publishing.",
+                                    "summary": "Change this page\u2019s content and settings. Published changes can affect visitors.",
+                                    "title": "Edit page"
+                                }
+                            ],
+                            "filament.admin.resources.pages.index": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Select New page, choose what kind of page it is, then give it a title. It stays a draft until you publish it.",
+                                                "question": "How do I add a page?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Type part of its title in the search box. You can also filter the list by site, language or whether the page is published.",
+                                                "question": "How do I find a page?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Open the page, change its parent page and save. Its web address changes to match. Unless automatic redirects are turned off for your site, Capell adds a redirect from the old address, and you can check it under Redirects.",
+                                                "question": "How do I move a page under another page?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Open the page and move it to the bin. Visitors can no longer see it, and you can bring it back from Recently deleted.",
+                                                "question": "How do I remove a page?"
+                                            }
+                                        ]
+                                    ],
+                                    "docsUrl": null,
+                                    "nextAction": "Choose a page to review its content.",
+                                    "summary": "Find and organise your site\u2019s pages. Changes to a page can affect what visitors see.",
+                                    "title": "Pages"
+                                }
+                            ],
+                            "filament.admin.resources.redirects.index": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Review the old and new addresses before saving.",
+                                    "summary": "Send old addresses to new ones. An incorrect destination can prevent visitors finding a page.",
+                                    "title": "Redirects"
+                                }
+                            ],
+                            "filament.admin.resources.shield.roles.index": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Choose a role to review its permissions.",
+                                    "summary": "Manage groups of permissions. Changing a role affects people assigned to it.",
+                                    "title": "Roles"
+                                }
+                            ],
+                            "filament.admin.resources.sites.index": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Choose a site to review its settings.",
+                                    "summary": "Manage the sites available here. Site settings affect their pages and addresses.",
+                                    "title": "Sites"
+                                }
+                            ],
+                            "filament.admin.resources.themes.index": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Choose a theme to review its settings.",
+                                    "summary": "Manage the look of your sites. Theme changes can affect many pages.",
+                                    "title": "Themes"
+                                }
+                            ],
+                            "filament.admin.resources.users.index": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Select Invite someone, enter their name and email address and choose what they can do. We email them a link to set their own password.",
+                                                "question": "How do I give someone access?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Ask them to check their spam folder, then use Send the invitation again. Their earlier link stops working.",
+                                                "question": "Their invitation has not arrived. What now?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Select Edit user next to the person and change their role. The change applies the next time they open a screen.",
+                                                "question": "How do I change what someone can do?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Select the person in the list and delete them. They can no longer sign in, and the pages they changed stay as they are.",
+                                                "question": "How do I stop someone signing in?"
+                                            }
+                                        ]
+                                    ],
+                                    "docsUrl": null,
+                                    "nextAction": "Choose a user to review their access.",
+                                    "summary": "Manage who can sign in. Changes to access affect what a person can do.",
+                                    "title": "Users"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "views": {
+                    "capell-admin-help": ["<package>/resources/views"]
+                }
+            },
+            "uninstalledSurfaces": {
+                "bindings": {
+                    "Capell\\AdminHelp\\Support\\AdminHelpRegistry": {
+                        "concrete": [
+                            "<package>/src/Providers/AdminHelpServiceProvider.php",
+                            "static Capell\\AdminHelp\\Providers\\AdminHelpServiceProvider():Capell\\AdminHelp\\Support\\AdminHelpRegistry source=bd160abbcb1e8ba3696e8ef77517d165",
+                            []
+                        ],
+                        "shared": true
+                    }
+                },
+                "config-values": {
+                    "app.providers": [
+                        "Capell\\AdminHelp\\Providers\\AdminHelpServiceProvider"
+                    ]
+                },
+                "registries": {
+                    "Capell\\AdminHelp\\Support\\AdminHelpRegistry": {
+                        "items": {
+                            "filament.admin.pages.analytics-dashboard": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Choose the period or site you want to review.",
+                                    "summary": "Review available information about your site\u2019s visitors. Figures depend on the data available.",
+                                    "title": "Analytics"
+                                }
+                            ],
+                            "filament.admin.pages.capell-dashboard": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Choose an item to review or continue your work.",
+                                    "summary": "See the work and site information available to you. Some items may need your attention.",
+                                    "title": "Dashboard"
+                                }
+                            ],
+                            "filament.admin.pages.extensions": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Review an extension and its details before making changes.",
+                                    "summary": "Manage features added to Capell. Changing an extension can affect its features and data.",
+                                    "title": "Extensions"
+                                }
+                            ],
+                            "filament.admin.pages.recently-deleted": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Choose an item and review the available actions.",
+                                    "summary": "Review items that were removed. Some items may be available to restore.",
+                                    "title": "Recently deleted"
+                                }
+                            ],
+                            "filament.admin.pages.settings": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Settings that apply to the whole admin or site, such as the site name, languages and email details.",
+                                                "question": "What can I change here?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Some settings change what visitors see straight away. Read the description under each setting before you save.",
+                                                "question": "Will a change affect visitors?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Set the value back to what it was and save. Make a note of the old value before you change anything important.",
+                                                "question": "How do I undo a settings change?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Your role decides which settings you can change. Ask the site owner if you need one that is hidden.",
+                                                "question": "Why can I not see some settings?"
+                                            }
+                                        ]
+                                    ],
+                                    "docsUrl": null,
+                                    "nextAction": "Open a settings section and review it before saving.",
+                                    "summary": "Review settings for the admin and site. Some changes affect everyone using them.",
+                                    "title": "Settings"
+                                }
+                            ],
+                            "filament.admin.pages.site-health": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Open a check to see the next step.",
+                                    "summary": "Review checks that may need attention. An unresolved issue can affect your site.",
+                                    "title": "Site health"
+                                }
+                            ],
+                            "filament.admin.pages.sitemap": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Check the site and its listed pages.",
+                                    "summary": "Review the pages listed for search engines. The list helps them discover your site.",
+                                    "title": "Sitemap"
+                                }
+                            ],
+                            "filament.admin.pages.upgrade": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Read the guidance before starting an upgrade.",
+                                    "summary": "Review available upgrade information. Upgrades can change how your site works.",
+                                    "title": "Upgrade"
+                                }
+                            ],
+                            "filament.admin.resources.activities.index": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Find an activity entry to review its details.",
+                                    "summary": "Review recorded changes. This can help you understand what happened and when.",
+                                    "title": "Activity"
+                                }
+                            ],
+                            "filament.admin.resources.blueprints.index": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Choose a blueprint to review its fields.",
+                                    "summary": "Manage the templates that define content fields. Changes can affect the editing form.",
+                                    "title": "Blueprints"
+                                }
+                            ],
+                            "filament.admin.resources.languages.index": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Choose a language to review its settings.",
+                                    "summary": "Manage languages available to your sites. Changes can affect translated content and addresses.",
+                                    "title": "Languages"
+                                }
+                            ],
+                            "filament.admin.resources.layouts.index": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Choose a layout to review it.",
+                                    "summary": "Manage the arrangements used to display pages. Changes can affect every page using a layout.",
+                                    "title": "Layouts"
+                                }
+                            ],
+                            "filament.admin.resources.media.index": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Select Upload and choose the file. You can then use it on any page.",
+                                                "question": "How do I add an image or file?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Open the image and fill in the alternative text with a short description of what it shows. Mark it decorative if it adds nothing to the page.",
+                                                "question": "How do I describe an image for people who cannot see it?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Open the file. The usage list shows every page and layout that uses it, so you can check before changing it.",
+                                                "question": "How do I see where a file is used?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Check the usage list first. If you remove a file that pages still use, those pages show a gap until you choose another file.",
+                                                "question": "Can I delete a file that pages use?"
+                                            }
+                                        ]
+                                    ],
+                                    "docsUrl": null,
+                                    "nextAction": "Choose a file to check its details and usage.",
+                                    "summary": "Find images and files used on your site. Removing a file can affect pages that use it.",
+                                    "title": "Media"
+                                }
+                            ],
+                            "filament.admin.resources.pages.edit": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Edit the content, then select Preview to check it. Visitors see your changes only after you publish.",
+                                                "question": "How do I change what visitors see?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Select Publish now, or choose Schedule to publish at a set date and time.",
+                                                "question": "How do I publish my changes?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Edit the page address under the title. Unless automatic redirects are turned off for your site, Capell adds a redirect from the old address so existing links still reach this page.",
+                                                "question": "How do I change the page\u2019s web address?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Select Revisions at the top of the page, choose the version you want and restore it. Your current version is kept in the list too.",
+                                                "question": "How do I get back an earlier version?"
+                                            }
+                                        ]
+                                    ],
+                                    "docsUrl": null,
+                                    "nextAction": "Review your changes and preview the page before publishing.",
+                                    "summary": "Change this page\u2019s content and settings. Published changes can affect visitors.",
+                                    "title": "Edit page"
+                                }
+                            ],
+                            "filament.admin.resources.pages.index": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Select New page, choose what kind of page it is, then give it a title. It stays a draft until you publish it.",
+                                                "question": "How do I add a page?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Type part of its title in the search box. You can also filter the list by site, language or whether the page is published.",
+                                                "question": "How do I find a page?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Open the page, change its parent page and save. Its web address changes to match. Unless automatic redirects are turned off for your site, Capell adds a redirect from the old address, and you can check it under Redirects.",
+                                                "question": "How do I move a page under another page?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Open the page and move it to the bin. Visitors can no longer see it, and you can bring it back from Recently deleted.",
+                                                "question": "How do I remove a page?"
+                                            }
+                                        ]
+                                    ],
+                                    "docsUrl": null,
+                                    "nextAction": "Choose a page to review its content.",
+                                    "summary": "Find and organise your site\u2019s pages. Changes to a page can affect what visitors see.",
+                                    "title": "Pages"
+                                }
+                            ],
+                            "filament.admin.resources.redirects.index": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Review the old and new addresses before saving.",
+                                    "summary": "Send old addresses to new ones. An incorrect destination can prevent visitors finding a page.",
+                                    "title": "Redirects"
+                                }
+                            ],
+                            "filament.admin.resources.shield.roles.index": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Choose a role to review its permissions.",
+                                    "summary": "Manage groups of permissions. Changing a role affects people assigned to it.",
+                                    "title": "Roles"
+                                }
+                            ],
+                            "filament.admin.resources.sites.index": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Choose a site to review its settings.",
+                                    "summary": "Manage the sites available here. Site settings affect their pages and addresses.",
+                                    "title": "Sites"
+                                }
+                            ],
+                            "filament.admin.resources.themes.index": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [],
+                                    "docsUrl": null,
+                                    "nextAction": "Choose a theme to review its settings.",
+                                    "summary": "Manage the look of your sites. Theme changes can affect many pages.",
+                                    "title": "Themes"
+                                }
+                            ],
+                            "filament.admin.resources.users.index": [
+                                "Capell\\AdminHelp\\Data\\AdminHelpEntryData",
+                                {
+                                    "answers": [
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Select Invite someone, enter their name and email address and choose what they can do. We email them a link to set their own password.",
+                                                "question": "How do I give someone access?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Ask them to check their spam folder, then use Send the invitation again. Their earlier link stops working.",
+                                                "question": "Their invitation has not arrived. What now?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Select Edit user next to the person and change their role. The change applies the next time they open a screen.",
+                                                "question": "How do I change what someone can do?"
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
+                                            {
+                                                "answer": "Select the person in the list and delete them. They can no longer sign in, and the pages they changed stay as they are.",
+                                                "question": "How do I stop someone signing in?"
+                                            }
+                                        ]
+                                    ],
+                                    "docsUrl": null,
+                                    "nextAction": "Choose a user to review their access.",
+                                    "summary": "Manage who can sign in. Changes to access affect what a person can do.",
+                                    "title": "Users"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "views": {
+                    "capell-admin-help": ["<package>/resources/views"]
+                }
+            },
+            "removableUninstalledSurfaces": []
+        }
+    }
+}

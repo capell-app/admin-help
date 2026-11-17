@@ -1,0 +1,50 @@
+[
+    {
+        "claim": "A quiet note headed Help for this screen appears above the page content, starts closed, and Show help opens it in place.",
+        "evidence": [
+            "src/Providers/AdminHelpServiceProvider.php",
+            "resources/views/components/admin-help.blade.php"
+        ]
+    },
+    {
+        "claim": "The note says what the screen is for, what to do next and answers a few common questions.",
+        "evidence": [
+            "resources/views/components/admin-help.blade.php",
+            "src/Data/AdminHelpEntryData.php",
+            "resources/lang/en/help.php"
+        ]
+    },
+    {
+        "claim": "The note ends with a short list of plain words used across the admin, each with its meaning.",
+        "evidence": [
+            "src/Actions/BuildAdminHelpPanelAction.php",
+            "resources/views/components/admin-help.blade.php"
+        ]
+    },
+    {
+        "claim": "The note only shows on screens that have help written for them, which covers pages, the page editor, media, users, settings and most other screens that come with Capell.",
+        "evidence": [
+            "src/Actions/ResolveAdminHelpAction.php",
+            "src/Support/CoreAdminHelpEntries.php",
+            "tests/Feature/AdminHelpTest.php"
+        ]
+    },
+    {
+        "claim": "Nothing is drawn in the admin top bar, and no side panel opens.",
+        "evidence": [
+            "src/Providers/AdminHelpServiceProvider.php",
+            "tests/Feature/AdminHelpTest.php"
+        ]
+    },
+    {
+        "claim": "Other packages can add answers for their own screens.",
+        "evidence": [
+            "src/Support/AdminHelpRegistry.php",
+            "tests/Feature/AdminHelpTest.php"
+        ]
+    },
+    {
+        "claim": "A site without Admin Help looks exactly as it did before.",
+        "evidence": ["composer.json", "capell.json"]
+    }
+]

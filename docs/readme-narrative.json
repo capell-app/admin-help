@@ -1,0 +1,13 @@
+{
+    "whyItMatters": {
+        "developers": {
+            "text": "Screen help is keyed by admin route name in a keyed registry. A package registers a screen or extra answers through the registry class name, and the callback never runs when this package is absent, so no package needs a dependency on it.",
+            "evidence": [
+                "src/Support/AdminHelpRegistry.php",
+                "src/Actions/ResolveAdminHelpAction.php",
+                "src/Providers/AdminHelpServiceProvider.php",
+                "tests/Feature/AdminHelpTest.php"
+            ]
+        }
+    }
+}
