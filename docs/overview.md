@@ -10,14 +10,14 @@ The note only shows on screens that have help written for them. Today that cover
 
 Editors read the answer, hide the note and carry on with the task in front of them.
 
-- **Price and availability:** Check current availability and price on the [Capell Marketplace listing](https://capell.app/extensions/admin-help).
-- **Licence:** Check the licence terms on the [Capell Marketplace listing](https://capell.app/extensions/admin-help).
+- **Price and availability:** Check current availability and price on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/admin-help).
+- **Licence:** Check the licence terms on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/admin-help).
 - **Requires:** `PHP ^8.4`, `capell-app/admin ^1.0.78`, `capell-app/core ^1.0.75`, `filament/filament ^5.7.6`, `laravel/framework ^12.61.1|^13.12.0`, `livewire/livewire ^3.0|^4.0`, `lorisleiva/laravel-actions ^2.8`, `spatie/laravel-data ^4.5`, `spatie/laravel-package-tools ^1.15`.
-- **Install:** `composer require capell-app/admin-help`.
+- **Install:** `composer require capell-app/admin-help:@beta`.
 
 ## Quick Start
 
-1. Install the package: `composer require capell-app/admin-help`.
+1. Install the package: `composer require capell-app/admin-help:@beta`.
 2. Verify the package provider and manifest contributions are registered in the host app.
 
 ## For Developers
