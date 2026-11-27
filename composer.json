@@ -2,7 +2,7 @@
     "name": "capell-app/admin-help",
     "description": "A collapsed Help for this screen note above the page content, with plain-language answers and a glossary for the screen you are on.",
     "type": "library",
-    "license": "proprietary",
+    "license": "MIT",
     "autoload": {
         "psr-4": {
             "Capell\\AdminHelp\\": "src/"

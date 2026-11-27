@@ -1,0 +1,71 @@
+{
+    "package": "admin-help",
+    "composerName": "capell-app/admin-help",
+    "generatedFor": "shared-capell-screenshot-runner",
+    "provenancePolicy": "runner-only-v1",
+    "requiresInstalledPackage": true,
+    "outputDirectory": "packages/admin-help/docs/screenshots",
+    "entries": [
+        {
+            "id": "admin-help-collapsed",
+            "title": "Pages list with the collapsed admin help note.",
+            "package": "admin-help",
+            "surface": "admin",
+            "targetType": "admin-surface",
+            "target": "/admin/pages",
+            "required": false,
+            "notes": "The real Pages list with Admin Help installed. The note sits above the table and stays collapsed until an editor opens it.",
+            "useCase": "An editor opens the Pages list and sees a short help note they can open if they are unsure what the screen does.",
+            "screenshotPath": "packages/admin-help/docs/screenshots/admin-help-collapsed.png",
+            "scenario": "admin-index",
+            "url": "/admin/pages",
+            "waitFor": "[data-admin-help]",
+            "fullPage": true,
+            "maxHeight": 1090,
+            "evidenceKind": "installed-app-filament-capture",
+            "fixtureKind": "installed-app-live-capture",
+            "user": "admin",
+            "colorSchemes": ["light"],
+            "requiresPackages": ["capell-app/admin-help"]
+        },
+        {
+            "id": "admin-help-expanded",
+            "title": "Pages list with the admin help note open.",
+            "package": "admin-help",
+            "surface": "admin",
+            "targetType": "admin-surface",
+            "target": "/admin/pages",
+            "required": false,
+            "notes": "The same screen after the editor chooses Show help: what the screen is for, the next step, common questions and a link to the documentation.",
+            "useCase": "An editor opens the help note to learn what the Pages list is for, what to do next and where the documentation is.",
+            "screenshotPath": "packages/admin-help/docs/screenshots/admin-help-expanded.png",
+            "scenario": "admin-index",
+            "url": "/admin/pages",
+            "waitFor": "[data-admin-help-content]",
+            "fullPage": true,
+            "maxHeight": 1090,
+            "evidenceKind": "installed-app-filament-capture",
+            "fixtureKind": "installed-app-live-capture",
+            "user": "admin",
+            "colorSchemes": ["light"],
+            "requiresPackages": ["capell-app/admin-help"],
+            "beforeWait": [
+                {
+                    "type": "click",
+                    "selector": "[data-admin-help-toggle]"
+                },
+                {
+                    "type": "waitFor",
+                    "selector": "[data-admin-help-content]"
+                }
+            ]
+        }
+    ],
+    "notCaptured": [
+        {
+            "id": "admin-help-other-screens",
+            "surface": "admin",
+            "reason": "Every screen that has a help entry shows the same note with its own wording, so one list screen shows the behaviour."
+        }
+    ]
+}

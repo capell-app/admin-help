@@ -10,8 +10,8 @@ The note only shows on screens that have help written for them. Today that cover
 
 Editors read the answer, hide the note and carry on with the task in front of them.
 
-- **Price and availability:** Not yet listed on the Capell Marketplace; price and availability are published with the listing.
-- **Licence:** Published with the Marketplace listing.
+- **Price and availability:** Check current availability and price on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/admin-help).
+- **Licence:** Published under MIT in `composer.json`.
 - **Requires:** `PHP ^8.4`, `capell-app/admin ^1.0.78`, `capell-app/core ^1.0.75`, `filament/filament ^5.7.6`, `laravel/framework ^12.61.1|^13.12.0`, `livewire/livewire ^3.0|^4.0`, `lorisleiva/laravel-actions ^2.8`, `spatie/laravel-data ^4.5`, `spatie/laravel-package-tools ^1.15`.
 - **Install:** `composer require capell-app/admin-help:@beta`.
 
@@ -34,13 +34,12 @@ This extension works without configuration. There is nothing to set after instal
 
 ## Screens And Workflow
 
-Docs gap: add `docs/screenshots.json` before promoting this package with visual workflow claims.
+![Pages list with the collapsed admin help note](docs/screenshots/admin-help-collapsed.png)
 
-- Admin index screen if the package has a Filament resource.
-- Create/edit screen if editors create records.
-- Settings/configuration screen when settings exist.
-- Frontend output when the package renders public pages.
-- Package detail or install intent screen when marketplace-owned.
+![Pages list with the admin help note open](docs/screenshots/admin-help-expanded.png)
+
+- Pages list with the collapsed admin help note (admin).
+- Pages list with the admin help note open (admin).
 
 ## Install Impact
 

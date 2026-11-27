@@ -6,6 +6,7 @@
     "kind": "package",
     "capellApiVersion": "^1.0",
     "version": "1.0.0",
+    "launchStatus": "preview",
     "description": "A collapsed Help for this screen note above the page content, with plain-language answers and a glossary for the screen you are on.",
     "product": {
         "group": "Capell Essentials",
@@ -124,7 +125,18 @@
                 "answer": "No. There is no screen for editing it. The wording comes with Capell, and other packages can add help for their own screens."
             }
         ],
-        "screenshots": [],
+        "screenshots": [
+            {
+                "path": "docs/screenshots/admin-help-collapsed.png",
+                "alt": "The Pages screen with a collapsed \"Help for this screen\" panel above the page list",
+                "caption": "Every admin screen carries a help panel that stays out of the way until someone opens it."
+            },
+            {
+                "path": "docs/screenshots/admin-help-expanded.png",
+                "alt": "The Help for this screen panel open on the Pages screen, with next steps, questions and plain terms",
+                "caption": "Open the panel for what to do next, common questions and the words that screen uses."
+            }
+        ],
         "categories": ["admin", "foundation", "editor-productivity"]
     }
 }
