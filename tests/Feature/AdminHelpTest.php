@@ -16,6 +16,14 @@ use Illuminate\Support\Facades\Route;
 
 uses(CreatesAdminUser::class);
 
+beforeEach(function (): void {
+    // The Pages list asks AI Orchestrator whether Create with AI is on, so its settings must exist, as on an install.
+    test()->registerAndMigrateSettings(
+        ['2026_05_10_190871_01_create_ai-orchestrator_settings'],
+        dirname(__DIR__, 3) . '/ai-orchestrator/database/settings',
+    );
+});
+
 function adminHelpDocument(string $html): HTMLDocument
 {
     return HTMLDocument::createFromString($html, LIBXML_NOERROR);
@@ -89,7 +97,7 @@ it('answers editor tasks on the pages, page editor, media, users and settings sc
     'settings' => 'filament.admin.pages.settings',
 ]);
 
-it('shows one collapsed help callout with the screen answers and plain-words glossary', function (callable $url, string $route): void {
+it('opens the screen help from a ? by the page title, with the screen answers and plain-words glossary', function (callable $url, string $route): void {
     test()->actingAsAdmin();
 
     $response = $this->get($url());
@@ -105,23 +113,36 @@ it('shows one collapsed help callout with the screen answers and plain-words glo
     $root = $roots->item(0);
     assert($root instanceof Element);
 
-    // One Filament callout, closed until someone asks for it, with a single toggle.
+    // One Filament callout, closed until the ? by the page title opens it.
     expect($root->classList->contains('fi-callout'))->toBeTrue()
         ->and($root->getAttribute('x-data'))->toContain('open: false')
-        ->and(adminHelpTexts($root, '.fi-callout-heading'))->toContain(__('capell-admin-help::help.heading'));
+        ->and($root->getAttribute('x-show'))->toBe('open')
+        ->and($root->hasAttribute('x-cloak'))->toBeTrue()
+        ->and($root->getAttribute('x-on:admin-help-toggle.window'))->toBe('open = $event.detail.open')
+        ->and(adminHelpTexts($root, '.fi-callout-heading'))->toContain(__('capell-admin-help::help.heading'))
+        ->and(adminHelpTexts($root, '[data-admin-help-close]'))->toBe([__('capell-admin-help::help.hide')]);
 
-    $toggles = $root->querySelectorAll('button[data-admin-help-toggle]');
-    expect($toggles->length)->toBe(1);
-    $toggle = $toggles->item(0);
-    assert($toggle instanceof Element);
-    expect($toggle->getAttribute('x-bind:aria-expanded'))->toBe('open.toString()')
-        ->and(adminHelpTexts($toggle, 'span[x-show]'))->toBe([__('capell-admin-help::help.show'), __('capell-admin-help::help.hide')]);
+    // Hide help closes the panel and puts focus back on the ?.
+    $close = $root->querySelector('[data-admin-help-close]');
+    assert($close instanceof Element);
+    expect($close->getAttribute('x-on:click'))->toContain("document.querySelector('[data-admin-help-trigger]')?.focus()");
+
+    // The ? sits straight after the page title, names itself, and opens the callout.
+    $triggers = $document->querySelectorAll('.fi-header-heading + [data-admin-help-trigger]');
+    expect($triggers->length)->toBe(1)
+        ->and($document->querySelectorAll('[data-admin-help-trigger]')->length)->toBe(1);
+    $trigger = $triggers->item(0);
+    assert($trigger instanceof Element);
+    // Filament's icon button is a block-level flex box; inline-flex keeps it on the title's line.
+    expect($trigger->getAttribute('style'))->toContain('display: inline-flex');
+    expect($trigger->tagName)->toBe('BUTTON')
+        ->and($trigger->getAttribute('aria-label'))->toBe(__('capell-admin-help::help.heading'))
+        ->and($trigger->getAttribute('aria-controls'))->toBe($root->getAttribute('id'))
+        ->and($trigger->getAttribute('x-on:click'))->toContain("\$dispatch('admin-help-toggle'");
 
     $content = $root->querySelector('[data-admin-help-content]');
     assert($content instanceof Element);
-    expect($content->getAttribute('x-show'))->toBe('open')
-        ->and($content->hasAttribute('x-cloak'))->toBeTrue()
-        ->and(adminHelpTexts($content, '[data-admin-help-summary]'))->toBe([$entry->summary])
+    expect(adminHelpTexts($content, '[data-admin-help-summary]'))->toBe([$entry->summary])
         ->and(adminHelpTexts($content, '[data-admin-help-next]'))->toBe([$entry->nextAction]);
 
     $answers = $content->querySelectorAll('[data-admin-help-answer]');
@@ -151,7 +172,7 @@ it('draws no top bar help button or slide-over', function (): void {
     $html = (string) $this->get(route('filament.admin.resources.pages.index'))->assertOk()->getContent();
     $document = adminHelpDocument($html);
 
-    expect($document->querySelectorAll('[data-admin-help-trigger], [data-admin-help] .fi-modal')->length)->toBe(0)
+    expect($document->querySelectorAll('[data-admin-help] .fi-modal, .fi-topbar [data-admin-help-trigger]')->length)->toBe(0)
         ->and($document->querySelectorAll('.fi-topbar [data-admin-help]')->length)->toBe(0);
 });
 
@@ -176,7 +197,7 @@ it('shows no help callout on a screen without a registered entry', function (): 
 
     $html = (string) $this->get(route('filament.admin.resources.pages.index'))->assertOk()->getContent();
 
-    expect(adminHelpDocument($html)->querySelectorAll('[data-admin-help]')->length)->toBe(0)
+    expect(adminHelpDocument($html)->querySelectorAll('[data-admin-help], [data-admin-help-trigger]')->length)->toBe(0)
         ->and($html)->not->toContain('data-admin-help');
 });
 

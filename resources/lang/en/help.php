@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 return [
     'heading' => 'Help for this screen',
-    'show' => 'Show help',
     'hide' => 'Hide help',
     'next_step' => 'What to do next',
     'glossary' => 'Words you may see',
@@ -96,7 +95,7 @@ return [
     ],
     'blueprints' => [
         'title' => 'Blueprints',
-        'summary' => 'Manage the templates that define content fields. Changes can affect the editing form.',
+        'summary' => 'Manage the blueprints that define content fields. Changes can affect the editing form.',
         'next' => 'Choose a blueprint to review its fields.',
     ],
     'users' => [

@@ -38,6 +38,7 @@ Admin Help is an **Available** Capell package in the **Capell Essentials** produ
 
 ### Blade views
 
+- `packages/admin-help/resources/views/components/admin-help-trigger.blade.php`
 - `packages/admin-help/resources/views/components/admin-help.blade.php`
 
 

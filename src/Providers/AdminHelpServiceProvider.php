@@ -43,6 +43,12 @@ final class AdminHelpServiceProvider extends AbstractPackageServiceProvider
     #[Override]
     protected function bootInstalledRuntime(): void
     {
+        // A ? by the page title opens the screen's help, which sits at the top of the page content.
+        FilamentView::registerRenderHook(
+            PanelsRenderHook::PAGE_HEADER_HEADING_AFTER,
+            static fn (): ?View => BuildAdminHelpPanelAction::run() === null ? null : view('capell-admin-help::components.admin-help-trigger'),
+        );
+
         FilamentView::registerRenderHook(
             PanelsRenderHook::PAGE_HEADER_WIDGETS_BEFORE,
             static function (): ?View {

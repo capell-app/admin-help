@@ -4,10 +4,10 @@
     "scenarios": {
         "default": {
             "source": {
-                "ref": "origin/main",
-                "commit": "921ee83df31e42dd3f764dd9a2cb6279a3be0691",
+                "ref": "HEAD",
+                "commit": "2ce97bd1242262c6540291b2d404ee17a65a19e9",
                 "providers": {
-                    "Providers/AdminHelpServiceProvider.php": "6c1484202975c30a74895a51f7821598f1d44f4b3c052addb7733938a4cef8a2"
+                    "Providers/AdminHelpServiceProvider.php": "ab1c6cf1731fb8e15083536e51fcc0a1fffbbf4b6f90107db39b182412b5a846"
                 },
                 "configure": null
             },
@@ -162,7 +162,7 @@
                                     "answers": [],
                                     "docsUrl": null,
                                     "nextAction": "Choose a blueprint to review its fields.",
-                                    "summary": "Manage the templates that define content fields. Changes can affect the editing form.",
+                                    "summary": "Manage the blueprints that define content fields. Changes can affect the editing form.",
                                     "title": "Blueprints"
                                 }
                             ],
@@ -533,7 +533,7 @@
                                     "answers": [],
                                     "docsUrl": null,
                                     "nextAction": "Choose a blueprint to review its fields.",
-                                    "summary": "Manage the templates that define content fields. Changes can affect the editing form.",
+                                    "summary": "Manage the blueprints that define content fields. Changes can affect the editing form.",
                                     "title": "Blueprints"
                                 }
                             ],

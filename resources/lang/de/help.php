@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 return [
     'heading' => 'Hilfe zu diesem Bildschirm',
-    'show' => 'Hilfe anzeigen',
     'hide' => 'Hilfe ausblenden',
     'next_step' => 'Nächster Schritt',
     'glossary' => 'Begriffe, die Ihnen begegnen können',
@@ -96,7 +95,7 @@ return [
     ],
     'blueprints' => [
         'title' => 'Blueprints',
-        'summary' => 'Verwalten Sie die Vorlagen, die Inhaltsfelder festlegen. Änderungen können das Bearbeitungsformular betreffen.',
+        'summary' => 'Verwalten Sie die Blueprints, die Inhaltsfelder festlegen. Änderungen können das Bearbeitungsformular betreffen.',
         'next' => 'Wählen Sie einen Blueprint aus, um seine Felder zu prüfen.',
     ],
     'users' => [
