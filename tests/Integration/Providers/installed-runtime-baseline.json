@@ -5,7 +5,7 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "2ce97bd1242262c6540291b2d404ee17a65a19e9",
+                "commit": "082cadc4db4d3be9f56d591c57079f7b8f0257ef",
                 "providers": {
                     "Providers/AdminHelpServiceProvider.php": "ab1c6cf1731fb8e15083536e51fcc0a1fffbbf4b6f90107db39b182412b5a846"
                 },
@@ -246,7 +246,7 @@
                                         [
                                             "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
                                             {
-                                                "answer": "Edit the page address under the title. Unless automatic redirects are turned off for your site, Capell adds a redirect from the old address so existing links still reach this page.",
+                                                "answer": "Edit the page address under the title. Capell adds a redirect from the old address, unless automatic redirects are off for your site, so existing links still work.",
                                                 "question": "How do I change the page\u2019s web address?"
                                             }
                                         ],
@@ -285,7 +285,7 @@
                                         [
                                             "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
                                             {
-                                                "answer": "Open the page, change its parent page and save. Its web address changes to match. Unless automatic redirects are turned off for your site, Capell adds a redirect from the old address, and you can check it under Redirects.",
+                                                "answer": "Open the page, change its parent page and save. Its web address changes to match, and Capell adds a redirect from the old address unless automatic redirects are off for your site. Check it under Redirects.",
                                                 "question": "How do I move a page under another page?"
                                             }
                                         ],
@@ -617,7 +617,7 @@
                                         [
                                             "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
                                             {
-                                                "answer": "Edit the page address under the title. Unless automatic redirects are turned off for your site, Capell adds a redirect from the old address so existing links still reach this page.",
+                                                "answer": "Edit the page address under the title. Capell adds a redirect from the old address, unless automatic redirects are off for your site, so existing links still work.",
                                                 "question": "How do I change the page\u2019s web address?"
                                             }
                                         ],
@@ -656,7 +656,7 @@
                                         [
                                             "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
                                             {
-                                                "answer": "Open the page, change its parent page and save. Its web address changes to match. Unless automatic redirects are turned off for your site, Capell adds a redirect from the old address, and you can check it under Redirects.",
+                                                "answer": "Open the page, change its parent page and save. Its web address changes to match, and Capell adds a redirect from the old address unless automatic redirects are off for your site. Check it under Redirects.",
                                                 "question": "How do I move a page under another page?"
                                             }
                                         ],

@@ -24,7 +24,7 @@ return [
             ],
             'move_page' => [
                 'question' => 'How do I move a page under another page?',
-                'answer' => 'Open the page, change its parent page and save. Its web address changes to match. Unless automatic redirects are turned off for your site, Capell adds a redirect from the old address, and you can check it under Redirects.',
+                'answer' => 'Open the page, change its parent page and save. Its web address changes to match, and Capell adds a redirect from the old address unless automatic redirects are off for your site. Check it under Redirects.',
             ],
             'remove_page' => [
                 'question' => 'How do I remove a page?',
@@ -47,7 +47,7 @@ return [
             ],
             'change_address' => [
                 'question' => 'How do I change the page’s web address?',
-                'answer' => 'Edit the page address under the title. Unless automatic redirects are turned off for your site, Capell adds a redirect from the old address so existing links still reach this page.',
+                'answer' => 'Edit the page address under the title. Capell adds a redirect from the old address, unless automatic redirects are off for your site, so existing links still work.',
             ],
             'restore_version' => [
                 'question' => 'How do I get back an earlier version?',
