@@ -4,12 +4,19 @@
 @endphp
 
 {{-- Filament components and fi-callout classes only: the admin theme does not compile utility classes for package views. --}}
-{{-- Closed until the ? by the page title opens it (admin-help-trigger), so the page shows no help bar of its own. --}}
+{{-- Closed until its entry in the user menu opens it, or the ? by the page title inside a host's own panel. --}}
 <x-filament::callout
     x-data="{ open: false }"
     x-show="open"
     x-cloak
     x-on:admin-help-toggle.window="open = $event.detail.open"
+    x-on:click.window.capture="
+        if ($event.target.closest('a')?.hash === '#capell-admin-help') {
+            $event.preventDefault()
+            open = true
+            $nextTick(() => $el.scrollIntoView({ block: 'nearest' }))
+        }
+    "
     color="info"
     icon="heroicon-o-question-mark-circle"
     :heading="__('capell-admin-help::help.heading')"
@@ -20,7 +27,7 @@
         <x-filament::link
             tag="button"
             type="button"
-            x-on:click="$dispatch('admin-help-toggle', { open: false }); document.querySelector('[data-admin-help-trigger]')?.focus()"
+            x-on:click="$dispatch('admin-help-toggle', { open: false }); (document.querySelector('[data-admin-help-trigger]') ?? document.querySelector('.fi-user-menu button'))?.focus()"
             data-admin-help-close
         >
             {{ __('capell-admin-help::help.hide') }}

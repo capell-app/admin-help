@@ -20,11 +20,23 @@ final class CoreAdminHelpEntries
         }
     }
 
-    /** @return array<string, AdminHelpEntryData> */
+    /** @return array<string, AdminHelpEntryData> route name => help */
     public static function entries(): array
     {
+        $entries = [];
+
+        foreach (self::screens() as $screen => $entry) {
+            $entries[AdminHelpRegistry::routeFor($screen)] = $entry;
+        }
+
+        return $entries;
+    }
+
+    /** @return array<string, AdminHelpEntryData> the screen's route name without its panel => help */
+    private static function screens(): array
+    {
         return [
-            'filament.admin.resources.pages.index' => new AdminHelpEntryData(
+            'resources.pages.index' => new AdminHelpEntryData(
                 title: (string) __('capell-admin-help::help.pages.title'),
                 summary: (string) __('capell-admin-help::help.pages.summary'),
                 nextAction: (string) __('capell-admin-help::help.pages.next'),
@@ -47,7 +59,7 @@ final class CoreAdminHelpEntries
                     ),
                 ],
             ),
-            'filament.admin.resources.pages.edit' => new AdminHelpEntryData(
+            'resources.pages.edit' => new AdminHelpEntryData(
                 title: (string) __('capell-admin-help::help.page_edit.title'),
                 summary: (string) __('capell-admin-help::help.page_edit.summary'),
                 nextAction: (string) __('capell-admin-help::help.page_edit.next'),
@@ -66,11 +78,15 @@ final class CoreAdminHelpEntries
                     ),
                     new AdminHelpAnswerData(
                         (string) __('capell-admin-help::help.page_edit.answers.restore_version.question'),
-                        (string) __('capell-admin-help::help.page_edit.answers.restore_version.answer'),
+                        (string) __('capell-admin-help::help.page_edit.answers.restore_version.answer', [
+                            'publish_panel' => __('capell-admin::publish_panel.title'),
+                            'history' => __('capell-admin::event-sourcing.version_history'),
+                            'restore' => __('capell-admin::event-sourcing.rollback_action'),
+                        ]),
                     ),
                 ],
             ),
-            'filament.admin.resources.media.index' => new AdminHelpEntryData(
+            'resources.media.index' => new AdminHelpEntryData(
                 title: (string) __('capell-admin-help::help.media.title'),
                 summary: (string) __('capell-admin-help::help.media.summary'),
                 nextAction: (string) __('capell-admin-help::help.media.next'),
@@ -93,27 +109,27 @@ final class CoreAdminHelpEntries
                     ),
                 ],
             ),
-            'filament.admin.resources.sites.index' => new AdminHelpEntryData(
+            'resources.sites.index' => new AdminHelpEntryData(
                 title: (string) __('capell-admin-help::help.sites.title'),
                 summary: (string) __('capell-admin-help::help.sites.summary'),
                 nextAction: (string) __('capell-admin-help::help.sites.next'),
             ),
-            'filament.admin.resources.layouts.index' => new AdminHelpEntryData(
+            'resources.layouts.index' => new AdminHelpEntryData(
                 title: (string) __('capell-admin-help::help.layouts.title'),
                 summary: (string) __('capell-admin-help::help.layouts.summary'),
                 nextAction: (string) __('capell-admin-help::help.layouts.next'),
             ),
-            'filament.admin.resources.themes.index' => new AdminHelpEntryData(
+            'resources.themes.index' => new AdminHelpEntryData(
                 title: (string) __('capell-admin-help::help.themes.title'),
                 summary: (string) __('capell-admin-help::help.themes.summary'),
                 nextAction: (string) __('capell-admin-help::help.themes.next'),
             ),
-            'filament.admin.resources.blueprints.index' => new AdminHelpEntryData(
+            'resources.blueprints.index' => new AdminHelpEntryData(
                 title: (string) __('capell-admin-help::help.blueprints.title'),
                 summary: (string) __('capell-admin-help::help.blueprints.summary'),
                 nextAction: (string) __('capell-admin-help::help.blueprints.next'),
             ),
-            'filament.admin.resources.users.index' => new AdminHelpEntryData(
+            'resources.users.index' => new AdminHelpEntryData(
                 title: (string) __('capell-admin-help::help.users.title'),
                 summary: (string) __('capell-admin-help::help.users.summary'),
                 nextAction: (string) __('capell-admin-help::help.users.next'),
@@ -136,12 +152,12 @@ final class CoreAdminHelpEntries
                     ),
                 ],
             ),
-            'filament.admin.resources.shield.roles.index' => new AdminHelpEntryData(
+            'resources.shield.roles.index' => new AdminHelpEntryData(
                 title: (string) __('capell-admin-help::help.roles.title'),
                 summary: (string) __('capell-admin-help::help.roles.summary'),
                 nextAction: (string) __('capell-admin-help::help.roles.next'),
             ),
-            'filament.admin.pages.settings' => new AdminHelpEntryData(
+            'pages.settings' => new AdminHelpEntryData(
                 title: (string) __('capell-admin-help::help.settings.title'),
                 summary: (string) __('capell-admin-help::help.settings.summary'),
                 nextAction: (string) __('capell-admin-help::help.settings.next'),
@@ -164,52 +180,47 @@ final class CoreAdminHelpEntries
                     ),
                 ],
             ),
-            'filament.admin.pages.extensions' => new AdminHelpEntryData(
+            'pages.extensions' => new AdminHelpEntryData(
                 title: (string) __('capell-admin-help::help.extensions.title'),
                 summary: (string) __('capell-admin-help::help.extensions.summary'),
                 nextAction: (string) __('capell-admin-help::help.extensions.next'),
             ),
-            'filament.admin.resources.redirects.index' => new AdminHelpEntryData(
+            'resources.redirects.index' => new AdminHelpEntryData(
                 title: (string) __('capell-admin-help::help.redirects.title'),
                 summary: (string) __('capell-admin-help::help.redirects.summary'),
                 nextAction: (string) __('capell-admin-help::help.redirects.next'),
             ),
-            'filament.admin.pages.sitemap' => new AdminHelpEntryData(
+            'pages.sitemap' => new AdminHelpEntryData(
                 title: (string) __('capell-admin-help::help.sitemap.title'),
                 summary: (string) __('capell-admin-help::help.sitemap.summary'),
                 nextAction: (string) __('capell-admin-help::help.sitemap.next'),
             ),
-            'filament.admin.pages.site-health' => new AdminHelpEntryData(
+            'pages.site-health' => new AdminHelpEntryData(
                 title: (string) __('capell-admin-help::help.site_health.title'),
                 summary: (string) __('capell-admin-help::help.site_health.summary'),
                 nextAction: (string) __('capell-admin-help::help.site_health.next'),
             ),
-            'filament.admin.resources.languages.index' => new AdminHelpEntryData(
+            'resources.languages.index' => new AdminHelpEntryData(
                 title: (string) __('capell-admin-help::help.languages.title'),
                 summary: (string) __('capell-admin-help::help.languages.summary'),
                 nextAction: (string) __('capell-admin-help::help.languages.next'),
             ),
-            'filament.admin.resources.activities.index' => new AdminHelpEntryData(
+            'resources.activities.index' => new AdminHelpEntryData(
                 title: (string) __('capell-admin-help::help.activity.title'),
                 summary: (string) __('capell-admin-help::help.activity.summary'),
                 nextAction: (string) __('capell-admin-help::help.activity.next'),
             ),
-            'filament.admin.pages.recently-deleted' => new AdminHelpEntryData(
-                title: (string) __('capell-admin-help::help.recently_deleted.title'),
-                summary: (string) __('capell-admin-help::help.recently_deleted.summary'),
-                nextAction: (string) __('capell-admin-help::help.recently_deleted.next'),
-            ),
-            'filament.admin.pages.analytics-dashboard' => new AdminHelpEntryData(
+            'pages.analytics-dashboard' => new AdminHelpEntryData(
                 title: (string) __('capell-admin-help::help.analytics.title'),
                 summary: (string) __('capell-admin-help::help.analytics.summary'),
                 nextAction: (string) __('capell-admin-help::help.analytics.next'),
             ),
-            'filament.admin.pages.upgrade' => new AdminHelpEntryData(
+            'pages.upgrade' => new AdminHelpEntryData(
                 title: (string) __('capell-admin-help::help.upgrade.title'),
                 summary: (string) __('capell-admin-help::help.upgrade.summary'),
                 nextAction: (string) __('capell-admin-help::help.upgrade.next'),
             ),
-            'filament.admin.pages.capell-dashboard' => new AdminHelpEntryData(
+            'pages.capell-dashboard' => new AdminHelpEntryData(
                 title: (string) __('capell-admin-help::help.dashboard.title'),
                 summary: (string) __('capell-admin-help::help.dashboard.summary'),
                 nextAction: (string) __('capell-admin-help::help.dashboard.next'),

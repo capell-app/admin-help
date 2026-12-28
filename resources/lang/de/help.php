@@ -28,7 +28,7 @@ return [
             ],
             'remove_page' => [
                 'question' => 'Wie entferne ich eine Seite?',
-                'answer' => 'Öffnen Sie die Seite und verschieben Sie sie in den Papierkorb. Besucherinnen und Besucher können sie dann nicht mehr sehen, und Sie können sie unter „Kürzlich gelöscht“ wiederherstellen.',
+                'answer' => 'Öffnen Sie die Seite und verschieben Sie sie in den Papierkorb. Besucherinnen und Besucher können sie dann nicht mehr sehen, und Sie können sie zurückholen: Wählen Sie im Filter der Seitenliste „Nur gelöschte Einträge“ und dann „Wiederherstellen“.',
             ],
         ],
     ],
@@ -51,7 +51,7 @@ return [
             ],
             'restore_version' => [
                 'question' => 'Wie stelle ich eine frühere Version wieder her?',
-                'answer' => 'Wählen Sie oben auf der Seite „Revisionen“, suchen Sie die gewünschte Version aus und stellen Sie sie wieder her. Ihre aktuelle Version bleibt ebenfalls in der Liste erhalten.',
+                'answer' => 'Wählen Sie im Bereich „:publish_panel“ den Eintrag „:history“. Wählen Sie neben der gewünschten Version „:restore“. Ihre aktuelle Version bleibt ebenfalls in der Liste erhalten.',
             ],
         ],
     ],
@@ -178,11 +178,6 @@ return [
         'title' => 'Aktivität',
         'summary' => 'Prüfen Sie aufgezeichnete Änderungen. So können Sie nachvollziehen, was wann geschehen ist.',
         'next' => 'Suchen Sie einen Aktivitätseintrag, um seine Details zu prüfen.',
-    ],
-    'recently_deleted' => [
-        'title' => 'Kürzlich gelöscht',
-        'summary' => 'Prüfen Sie Elemente, die entfernt wurden. Einige Elemente lassen sich möglicherweise wiederherstellen.',
-        'next' => 'Wählen Sie ein Element aus und prüfen Sie die verfügbaren Aktionen.',
     ],
     'analytics' => [
         'title' => 'Analysen',

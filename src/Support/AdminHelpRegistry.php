@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Capell\AdminHelp\Support;
 
+use Capell\Admin\Support\AdminPanelEntrypoint;
 use Capell\AdminHelp\Data\AdminHelpAnswerData;
 use Capell\AdminHelp\Data\AdminHelpEntryData;
 use Capell\Core\Support\Registries\AbstractKeyedRegistry;
@@ -17,17 +18,23 @@ use Capell\Core\Support\Registries\AbstractKeyedRegistry;
  * is not installed the registry is never resolved and the callback never runs.
  *
  *     $this->app->afterResolving('Capell\AdminHelp\Support\AdminHelpRegistry', function (object $registry): void {
- *         $registry->register('filament.admin.resources.navigations.index', new AdminHelpEntryData(...));
- *         $registry->addAnswers('filament.admin.resources.pages.index', new AdminHelpAnswerData(...));
+ *         $registry->register(AdminHelpRegistry::routeFor('resources.navigations.index'), new AdminHelpEntryData(...));
+ *         $registry->addAnswers(AdminHelpRegistry::routeFor('resources.pages.index'), new AdminHelpAnswerData(...));
  *     });
  *
  * @extends AbstractKeyedRegistry<AdminHelpEntryData>
  */
 final class AdminHelpRegistry extends AbstractKeyedRegistry
 {
+    /** The name help is kept under for a screen such as `resources.pages.index`, whatever panel serves it. */
+    public static function routeFor(string $screen): string
+    {
+        return 'filament.' . AdminPanelEntrypoint::PANEL . '.' . $screen;
+    }
+
     public function register(string $route, AdminHelpEntryData $entry): void
     {
-        $this->setItem($route, $entry);
+        $this->setItem($this->canonical($route), $entry);
     }
 
     /**
@@ -36,6 +43,7 @@ final class AdminHelpRegistry extends AbstractKeyedRegistry
      */
     public function addAnswers(string $route, AdminHelpAnswerData ...$answers): bool
     {
+        $route = $this->canonical($route);
         $entry = $this->getItem($route);
 
         if ($entry === null) {
@@ -49,6 +57,14 @@ final class AdminHelpRegistry extends AbstractKeyedRegistry
 
     public function get(string $route): ?AdminHelpEntryData
     {
-        return $this->getItem($route);
+        return $this->getItem($this->canonical($route));
+    }
+
+    /** The same screen has another route name in an application's own panel; its help is kept once. */
+    private function canonical(string $route): string
+    {
+        $prefix = 'filament.' . AdminPanelEntrypoint::panel() . '.';
+
+        return str_starts_with($route, $prefix) ? self::routeFor(substr($route, strlen($prefix))) : $route;
     }
 }

@@ -1,4 +1,4 @@
-Anyone new to the admin gets stuck on some screen, and the quickest fix is a short answer where they are. Install Admin Help and a quiet blue note headed "Help for this screen" appears above the page content. It starts closed, and Show help opens it in place.
+Anyone new to the admin gets stuck on some screen, and the quickest fix is a short answer where they are. Install Admin Help and "Help for this screen" appears in the user menu. It opens a quiet blue note above the page content.
 
 The note says what the screen is for and what to do next. It also answers a few questions editors really ask, such as how to add a page, why an invitation hasn't arrived or how to bring back something removed. At the bottom is a short list of plain words used across the admin, each with its meaning.
 

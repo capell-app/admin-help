@@ -2,16 +2,19 @@
 
 declare(strict_types=1);
 
+use Capell\Admin\Filament\Resources\Pages\PageResource;
 use Capell\Admin\Support\AdminGlossary;
 use Capell\AdminHelp\Actions\ResolveAdminHelpAction;
 use Capell\AdminHelp\Data\AdminHelpAnswerData;
 use Capell\AdminHelp\Data\AdminHelpEntryData;
 use Capell\AdminHelp\Support\AdminHelpRegistry;
 use Capell\AdminHelp\Support\CoreAdminHelpEntries;
+use Capell\Core\Models\Page;
 use Capell\Tests\Support\Concerns\CreatesAdminUser;
 use Dom\Element;
 use Dom\HTMLDocument;
 use Dom\Node;
+use Illuminate\Contracts\Routing\UrlGenerator;
 use Illuminate\Support\Facades\Route;
 
 uses(CreatesAdminUser::class);
@@ -60,9 +63,7 @@ it('provides help for every built-in screen route', function (): void {
     $registry = resolve(AdminHelpRegistry::class);
 
     foreach (array_keys(CoreAdminHelpEntries::entries()) as $route) {
-        if ($route !== 'filament.admin.pages.recently-deleted') {
-            expect(Route::has($route))->toBeTrue('Missing route: ' . $route);
-        }
+        expect(Route::has($route))->toBeTrue('Missing route: ' . $route);
 
         $entry = $registry->get($route);
         expect($entry)->toBeInstanceOf(AdminHelpEntryData::class);
@@ -97,7 +98,23 @@ it('answers editor tasks on the pages, page editor, media, users and settings sc
     'settings' => 'filament.admin.pages.settings',
 ]);
 
-it('opens the screen help from a ? by the page title, with the screen answers and plain-words glossary', function (callable $url, string $route): void {
+it('sends people to an earlier version by the names the page editor shows', function (string $locale): void {
+    app()->setLocale($locale);
+
+    $entry = resolve(AdminHelpRegistry::class)->get('filament.admin.resources.pages.edit');
+    assert($entry instanceof AdminHelpEntryData);
+    $answer = collect($entry->answers)->firstWhere('question', __('capell-admin-help::help.page_edit.answers.restore_version.question'));
+    assert($answer instanceof AdminHelpAnswerData);
+
+    // The box, the link in it and the button beside a version, as Core names them now.
+    expect($answer->answer)
+        ->toContain((string) __('capell-admin::publish_panel.title'))
+        ->toContain((string) __('capell-admin::event-sourcing.version_history'))
+        ->toContain((string) __('capell-admin::event-sourcing.rollback_action'))
+        ->not->toContain(':');
+})->with(['en', 'de']);
+
+it('opens the screen help from the user menu, with the screen answers and plain-words glossary', function (callable $url, string $route): void {
     test()->actingAsAdmin();
 
     $response = $this->get($url());
@@ -113,7 +130,7 @@ it('opens the screen help from a ? by the page title, with the screen answers an
     $root = $roots->item(0);
     assert($root instanceof Element);
 
-    // One Filament callout, closed until the ? by the page title opens it.
+    // One Filament callout, closed until its entry in the user menu opens it.
     expect($root->classList->contains('fi-callout'))->toBeTrue()
         ->and($root->getAttribute('x-data'))->toContain('open: false')
         ->and($root->getAttribute('x-show'))->toBe('open')
@@ -122,23 +139,17 @@ it('opens the screen help from a ? by the page title, with the screen answers an
         ->and(adminHelpTexts($root, '.fi-callout-heading'))->toContain(__('capell-admin-help::help.heading'))
         ->and(adminHelpTexts($root, '[data-admin-help-close]'))->toBe([__('capell-admin-help::help.hide')]);
 
-    // Hide help closes the panel and puts focus back on the ?.
+    // Hide help closes the panel and puts focus back on the user menu.
     $close = $root->querySelector('[data-admin-help-close]');
     assert($close instanceof Element);
-    expect($close->getAttribute('x-on:click'))->toContain("document.querySelector('[data-admin-help-trigger]')?.focus()");
+    expect($close->getAttribute('x-on:click'))->toContain("document.querySelector('.fi-user-menu button')")->toEndWith('?.focus()');
 
-    // The ? sits straight after the page title, names itself, and opens the callout.
-    $triggers = $document->querySelectorAll('.fi-header-heading + [data-admin-help-trigger]');
-    expect($triggers->length)->toBe(1)
-        ->and($document->querySelectorAll('[data-admin-help-trigger]')->length)->toBe(1);
-    $trigger = $triggers->item(0);
-    assert($trigger instanceof Element);
-    // Filament's icon button is a block-level flex box; inline-flex keeps it on the title's line.
-    expect($trigger->getAttribute('style'))->toContain('display: inline-flex');
-    expect($trigger->tagName)->toBe('BUTTON')
-        ->and($trigger->getAttribute('aria-label'))->toBe(__('capell-admin-help::help.heading'))
-        ->and($trigger->getAttribute('aria-controls'))->toBe($root->getAttribute('id'))
-        ->and($trigger->getAttribute('x-on:click'))->toContain("\$dispatch('admin-help-toggle'");
+    // One entry in the user menu points at the callout, which opens on that click.
+    $entries = $document->querySelectorAll('.fi-user-menu a[href$="#' . $root->getAttribute('id') . '"]');
+    expect($entries->length)->toBe(1)
+        ->and(trim((string) $entries->item(0)?->textContent))->toBe(__('capell-admin-help::help.heading'))
+        ->and($root->getAttribute('x-on:click.window.capture'))->toContain('#' . $root->getAttribute('id'))->toContain('open = true')
+        ->and($document->querySelector('[data-admin-help-trigger]'))->toBeNull();
 
     $content = $root->querySelector('[data-admin-help-content]');
     assert($content instanceof Element);
@@ -165,6 +176,30 @@ it('opens the screen help from a ? by the page title, with the screen answers an
     'users' => [fn (): string => route('filament.admin.resources.users.index'), 'filament.admin.resources.users.index'],
     'settings' => [fn (): string => route('filament.admin.pages.settings'), 'filament.admin.pages.settings'],
 ]);
+
+it('offers Help in the user menu on an edit screen too, and not under More', function (): void {
+    test()->actingAsAdmin();
+    $page = Page::factory()->withTranslations()->createOne();
+
+    $document = adminHelpDocument((string) $this->get(PageResource::getUrl('edit', ['record' => $page]))->assertOk()->getContent());
+
+    expect($document->querySelectorAll('.fi-user-menu a[href$="#capell-admin-help"]')->length)->toBe(1)
+        ->and($document->querySelector('.fi-header-actions-ctn [x-on\\:click*="admin-help-toggle"]'))->toBeNull()
+        ->and($document->querySelector('[data-admin-help-trigger]'))->toBeNull()
+        ->and($document->querySelectorAll('[data-admin-help]')->length)->toBe(1);
+});
+
+it('keeps the ? by the page title inside another application\'s panel, whose user menu is its own', function (): void {
+    config()->set('capell.install.mode', 'embedded');
+    test()->actingAsAdmin();
+
+    $document = adminHelpDocument((string) $this->get(route('filament.admin.resources.pages.index'))->assertOk()->getContent());
+    $trigger = $document->querySelector('.fi-header-heading + [data-admin-help-trigger]');
+
+    expect($trigger?->getAttribute('aria-label'))->toBe(__('capell-admin-help::help.heading'))
+        ->and($trigger?->getAttribute('aria-controls'))->toBe('capell-admin-help')
+        ->and($trigger?->getAttribute('x-on:click'))->toContain("\$dispatch('admin-help-toggle'");
+});
 
 it('draws no top bar help button or slide-over', function (): void {
     test()->actingAsAdmin();
@@ -251,7 +286,7 @@ it('keeps resolving help after a Livewire update on an install served from a sub
     test()->actingAsAdmin();
     Route::middleware('web')->post('/admin-help-update-probe', static function (): string {
         // A snapshot path is relative to the application root, while generated URLs carry the subdirectory.
-        app('url')->forceRootUrl('http://localhost/sub');
+        resolve(UrlGenerator::class)->forceRootUrl('http://localhost/sub');
         $entry = ResolveAdminHelpAction::run();
 
         return $entry instanceof AdminHelpEntryData ? $entry->title : 'none';
@@ -288,7 +323,7 @@ it('resolves no help for a Livewire update whose snapshot is not a usable page r
 ]);
 
 it('lets another package add answers through the registry class name without depending on this package', function (): void {
-    app()->afterResolving('Capell\\AdminHelp\\Support\\AdminHelpRegistry', function (AdminHelpRegistry $registry): void {
+    app()->afterResolving(AdminHelpRegistry::class, function (AdminHelpRegistry $registry): void {
         $registry->addAnswers('filament.admin.pages.settings', new AdminHelpAnswerData('Where do I find my package settings?', 'Under Settings.'));
     });
     app()->forgetScopedInstances();

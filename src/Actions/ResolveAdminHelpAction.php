@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace Capell\AdminHelp\Actions;
 
+use Capell\Admin\Support\Embedded\CapellScreen;
 use Capell\AdminHelp\Data\AdminHelpEntryData;
 use Capell\AdminHelp\Support\AdminHelpRegistry;
+use Capell\Core\Enums\Install\InstallMode;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Route as MatchedRoute;
 use Illuminate\Support\Facades\Route;
 use Livewire\Livewire;
 use Lorisleiva\Actions\Concerns\AsFake;
@@ -25,9 +28,15 @@ final class ResolveAdminHelpAction
 
     public function handle(): ?AdminHelpEntryData
     {
-        $route = $this->routeName();
+        $route = $this->route();
+        $name = $route?->getName();
 
-        return $route === null ? null : $this->registry->get($route);
+        // The panel may be the application's own, with screens of its own under the same names.
+        if ($name === null || (InstallMode::isEmbedded() && ! CapellScreen::isCapellRoute($route))) {
+            return null;
+        }
+
+        return $this->registry->get($name);
     }
 
     /**
@@ -38,10 +47,10 @@ final class ResolveAdminHelpAction
      * The snapshot path is relative to the application root, so it is matched against the current scheme and host
      * rather than a generated URL, which carries the subdirectory of an install served from one.
      */
-    private function routeName(): ?string
+    private function route(): ?MatchedRoute
     {
         if (! Livewire::isLivewireRequest()) {
-            return Route::currentRouteName();
+            return Route::current();
         }
 
         $page = $this->snapshotPage();
@@ -52,8 +61,7 @@ final class ResolveAdminHelpAction
 
         try {
             return Route::getRoutes()
-                ->match(Request::create(request()->getSchemeAndHttpHost() . '/' . ltrim($page['path'], '/'), $page['method']))
-                ->getName();
+                ->match(Request::create(request()->getSchemeAndHttpHost() . '/' . ltrim($page['path'], '/'), $page['method']));
         } catch (NotFoundHttpException|MethodNotAllowedHttpException|BadRequestException) {
             return null;
         }

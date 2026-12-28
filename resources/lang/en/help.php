@@ -28,7 +28,7 @@ return [
             ],
             'remove_page' => [
                 'question' => 'How do I remove a page?',
-                'answer' => 'Open the page and move it to the bin. Visitors can no longer see it, and you can bring it back from Recently deleted.',
+                'answer' => 'Open the page and move it to the bin. Visitors can no longer see it, and you can bring it back: choose Only deleted records in the filter of the Pages list, then Restore.',
             ],
         ],
     ],
@@ -51,7 +51,7 @@ return [
             ],
             'restore_version' => [
                 'question' => 'How do I get back an earlier version?',
-                'answer' => 'Select Revisions at the top of the page, choose the version you want and restore it. Your current version is kept in the list too.',
+                'answer' => 'Select :history in the :publish_panel panel. Select :restore beside the version you want. Your current version is kept in the list too.',
             ],
         ],
     ],
@@ -178,11 +178,6 @@ return [
         'title' => 'Activity',
         'summary' => 'Review recorded changes. This can help you understand what happened and when.',
         'next' => 'Find an activity entry to review its details.',
-    ],
-    'recently_deleted' => [
-        'title' => 'Recently deleted',
-        'summary' => 'Review items that were removed. Some items may be available to restore.',
-        'next' => 'Choose an item and review the available actions.',
     ],
     'analytics' => [
         'title' => 'Analytics',
