@@ -5,7 +5,7 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "b2109b32b47ee0d117dd6eadfc474951960948e3",
+                "commit": "7084704581db65f06640600f185ac8e0da125f17",
                 "providers": {
                     "Providers/AdminHelpServiceProvider.php": "39b8983647d3e6b962e56aa0a4e80e9c0e2e9f8ad2a3a7346c4db8af4974d434"
                 },
@@ -93,7 +93,7 @@
                                         [
                                             "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
                                             {
-                                                "answer": "Settings that apply to the whole admin or site, such as the site name, languages and email details.",
+                                                "answer": "How the admin works, which images pages may use, and what the dashboard and reports show. A site\u2019s own name, address and languages are under Sites.",
                                                 "question": "What can I change here?"
                                             }
                                         ],
@@ -202,7 +202,7 @@
                                         [
                                             "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
                                             {
-                                                "answer": "Select Upload and choose the file. You can then use it on any page.",
+                                                "answer": "Select Add media and choose your files. You can then use them on any page.",
                                                 "question": "How do I add an image or file?"
                                             }
                                         ],
@@ -223,7 +223,7 @@
                                         [
                                             "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
                                             {
-                                                "answer": "Check the usage list first. If you remove a file that pages still use, those pages show a gap until you choose another file.",
+                                                "answer": "No, a file in use is kept. Take it off those pages first, then select it in the list and choose Move unused media to trash.",
                                                 "question": "Can I delete a file that pages use?"
                                             }
                                         ]
@@ -248,7 +248,7 @@
                                         [
                                             "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
                                             {
-                                                "answer": "Select Publish now, or choose Schedule to publish at a set date and time.",
+                                                "answer": "Select Publish. To put them live later, open the arrow beside it, select Schedule and choose a date and time.",
                                                 "question": "How do I publish my changes?"
                                             }
                                         ],
@@ -301,7 +301,7 @@
                                         [
                                             "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
                                             {
-                                                "answer": "Open the page and move it to the bin. Visitors can no longer see it, and you can bring it back: choose Only deleted records in the filter of the Pages list, then Restore.",
+                                                "answer": "Open the page, then select More and Delete. Visitors can no longer see it, and you can bring it back: choose Only deleted records in the filter of the Pages list, then Restore.",
                                                 "question": "How do I remove a page?"
                                             }
                                         ]
@@ -480,7 +480,7 @@
                                         [
                                             "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
                                             {
-                                                "answer": "Settings that apply to the whole admin or site, such as the site name, languages and email details.",
+                                                "answer": "How the admin works, which images pages may use, and what the dashboard and reports show. A site\u2019s own name, address and languages are under Sites.",
                                                 "question": "What can I change here?"
                                             }
                                         ],
@@ -589,7 +589,7 @@
                                         [
                                             "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
                                             {
-                                                "answer": "Select Upload and choose the file. You can then use it on any page.",
+                                                "answer": "Select Add media and choose your files. You can then use them on any page.",
                                                 "question": "How do I add an image or file?"
                                             }
                                         ],
@@ -610,7 +610,7 @@
                                         [
                                             "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
                                             {
-                                                "answer": "Check the usage list first. If you remove a file that pages still use, those pages show a gap until you choose another file.",
+                                                "answer": "No, a file in use is kept. Take it off those pages first, then select it in the list and choose Move unused media to trash.",
                                                 "question": "Can I delete a file that pages use?"
                                             }
                                         ]
@@ -635,7 +635,7 @@
                                         [
                                             "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
                                             {
-                                                "answer": "Select Publish now, or choose Schedule to publish at a set date and time.",
+                                                "answer": "Select Publish. To put them live later, open the arrow beside it, select Schedule and choose a date and time.",
                                                 "question": "How do I publish my changes?"
                                             }
                                         ],
@@ -688,7 +688,7 @@
                                         [
                                             "Capell\\AdminHelp\\Data\\AdminHelpAnswerData",
                                             {
-                                                "answer": "Open the page and move it to the bin. Visitors can no longer see it, and you can bring it back: choose Only deleted records in the filter of the Pages list, then Restore.",
+                                                "answer": "Open the page, then select More and Delete. Visitors can no longer see it, and you can bring it back: choose Only deleted records in the filter of the Pages list, then Restore.",
                                                 "question": "How do I remove a page?"
                                             }
                                         ]

@@ -1,6 +1,6 @@
 [
     {
-        "claim": "A quiet note headed Help for this screen appears above the page content, starts closed, and Show help opens it in place.",
+        "claim": "Help for this screen appears in the user menu and opens a quiet note above the page content.",
         "evidence": [
             "src/Providers/AdminHelpServiceProvider.php",
             "resources/views/components/admin-help.blade.php"

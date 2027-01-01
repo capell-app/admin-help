@@ -28,7 +28,7 @@ return [
             ],
             'remove_page' => [
                 'question' => 'How do I remove a page?',
-                'answer' => 'Open the page and move it to the bin. Visitors can no longer see it, and you can bring it back: choose Only deleted records in the filter of the Pages list, then Restore.',
+                'answer' => 'Open the page, then select :more and :delete. Visitors can no longer see it, and you can bring it back: choose Only deleted records in the filter of the Pages list, then Restore.',
             ],
         ],
     ],
@@ -43,7 +43,7 @@ return [
             ],
             'publish' => [
                 'question' => 'How do I publish my changes?',
-                'answer' => 'Select Publish now, or choose Schedule to publish at a set date and time.',
+                'answer' => 'Select :publish. To put them live later, open the arrow beside it, select :schedule and choose a date and time.',
             ],
             'change_address' => [
                 'question' => 'How do I change the page’s web address?',
@@ -62,7 +62,7 @@ return [
         'answers' => [
             'upload' => [
                 'question' => 'How do I add an image or file?',
-                'answer' => 'Select Upload and choose the file. You can then use it on any page.',
+                'answer' => 'Select :upload_files and choose your files. You can then use them on any page.',
             ],
             'describe_image' => [
                 'question' => 'How do I describe an image for people who cannot see it?',
@@ -74,7 +74,7 @@ return [
             ],
             'delete_used_file' => [
                 'question' => 'Can I delete a file that pages use?',
-                'answer' => 'Check the usage list first. If you remove a file that pages still use, those pages show a gap until you choose another file.',
+                'answer' => 'No, a file in use is kept. Take it off those pages first, then select it in the list and choose :delete_unused.',
             ],
         ],
     ],
@@ -133,7 +133,7 @@ return [
         'answers' => [
             'what_changes' => [
                 'question' => 'What can I change here?',
-                'answer' => 'Settings that apply to the whole admin or site, such as the site name, languages and email details.',
+                'answer' => 'How the admin works, which images pages may use, and what the dashboard and reports show. A site’s own name, address and languages are under Sites.',
             ],
             'visitor_impact' => [
                 'question' => 'Will a change affect visitors?',

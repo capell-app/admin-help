@@ -114,6 +114,29 @@ it('sends people to an earlier version by the names the page editor shows', func
         ->not->toContain(':');
 })->with(['en', 'de']);
 
+it('names the buttons as the screens show them', function (string $locale): void {
+    app()->setLocale($locale);
+
+    $answerTo = static function (string $screen, string $question): string {
+        $entry = resolve(AdminHelpRegistry::class)->get('filament.admin.' . $screen);
+        assert($entry instanceof AdminHelpEntryData);
+        $answer = collect($entry->answers)->firstWhere('question', $question);
+        assert($answer instanceof AdminHelpAnswerData);
+
+        return $answer->answer;
+    };
+
+    expect($answerTo('resources.pages.edit', __('capell-admin-help::help.page_edit.answers.publish.question')))
+        ->toContain((string) __('capell-admin::button.publish'), (string) __('capell-admin::button.schedule'))
+        ->not->toContain((string) __('capell-admin::publish_panel.publish_now'))
+        ->and($answerTo('resources.pages.index', __('capell-admin-help::help.pages.answers.remove_page.question')))
+        ->toContain((string) __('capell-admin::media.more'), (string) __('capell-admin::button.delete'))
+        ->and($answerTo('resources.media.index', __('capell-admin-help::help.media.answers.upload.question')))
+        ->toContain((string) __('capell-admin::media.upload_files'))
+        ->and($answerTo('resources.media.index', __('capell-admin-help::help.media.answers.delete_used_file.question')))
+        ->toContain((string) __('capell-admin::bulk_actions.media_delete_unused'));
+})->with(['en', 'de']);
+
 it('opens the screen help from the user menu, with the screen answers and plain-words glossary', function (callable $url, string $route): void {
     test()->actingAsAdmin();
 
@@ -189,7 +212,7 @@ it('offers Help in the user menu on an edit screen too, and not under More', fun
         ->and($document->querySelectorAll('[data-admin-help]')->length)->toBe(1);
 });
 
-it('keeps the ? by the page title inside another application\'s panel, whose user menu is its own', function (): void {
+it("keeps the ? by the page title inside another application's panel, whose user menu is its own", function (): void {
     config()->set('capell.install.mode', 'embedded');
     test()->actingAsAdmin();
 

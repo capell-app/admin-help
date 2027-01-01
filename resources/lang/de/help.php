@@ -28,7 +28,7 @@ return [
             ],
             'remove_page' => [
                 'question' => 'Wie entferne ich eine Seite?',
-                'answer' => 'Öffnen Sie die Seite und verschieben Sie sie in den Papierkorb. Besucherinnen und Besucher können sie dann nicht mehr sehen, und Sie können sie zurückholen: Wählen Sie im Filter der Seitenliste „Nur gelöschte Einträge“ und dann „Wiederherstellen“.',
+                'answer' => 'Öffnen Sie die Seite und wählen Sie „:more“ und dann „:delete“. Besucherinnen und Besucher können sie dann nicht mehr sehen, und Sie können sie zurückholen: Wählen Sie im Filter der Seitenliste „Nur gelöschte Einträge“ und dann „Wiederherstellen“.',
             ],
         ],
     ],
@@ -43,7 +43,7 @@ return [
             ],
             'publish' => [
                 'question' => 'Wie veröffentliche ich meine Änderungen?',
-                'answer' => 'Wählen Sie „Jetzt veröffentlichen“ oder wählen Sie „Planen“, um zu einem bestimmten Datum und zu einer bestimmten Uhrzeit zu veröffentlichen.',
+                'answer' => 'Wählen Sie „:publish“. Sollen sie erst später online gehen, öffnen Sie den Pfeil daneben, wählen Sie „:schedule“ und legen Sie Datum und Uhrzeit fest.',
             ],
             'change_address' => [
                 'question' => 'Wie ändere ich die Webadresse der Seite?',
@@ -62,7 +62,7 @@ return [
         'answers' => [
             'upload' => [
                 'question' => 'Wie füge ich ein Bild oder eine Datei hinzu?',
-                'answer' => 'Wählen Sie „Hochladen“ und anschließend die Datei aus. Danach können Sie sie auf jeder Seite verwenden.',
+                'answer' => 'Wählen Sie „:upload_files“ und anschließend Ihre Dateien aus. Danach können Sie sie auf jeder Seite verwenden.',
             ],
             'describe_image' => [
                 'question' => 'Wie beschreibe ich ein Bild für Personen, die es nicht sehen können?',
@@ -74,7 +74,7 @@ return [
             ],
             'delete_used_file' => [
                 'question' => 'Kann ich eine Datei löschen, die von Seiten verwendet wird?',
-                'answer' => 'Prüfen Sie zuerst die Verwendungsliste. Wenn Sie eine Datei entfernen, die Seiten noch verwenden, zeigen diese Seiten eine Lücke, bis Sie eine andere Datei auswählen.',
+                'answer' => 'Nein, eine verwendete Datei bleibt erhalten. Nehmen Sie sie zuerst von diesen Seiten, wählen Sie sie dann in der Liste aus und klicken Sie auf „:delete_unused“.',
             ],
         ],
     ],
@@ -128,12 +128,12 @@ return [
     ],
     'settings' => [
         'title' => 'Einstellungen',
-        'summary' => 'Prüfen Sie die Einstellungen für den Admin-Bereich und die Website. Einige Änderungen betreffen alle, die sie nutzen.',
+        'summary' => 'Prüfen Sie die Einstellungen für die Verwaltung und die Website. Einige Änderungen betreffen alle, die sie nutzen.',
         'next' => 'Öffnen Sie einen Einstellungsbereich und prüfen Sie ihn, bevor Sie speichern.',
         'answers' => [
             'what_changes' => [
                 'question' => 'Was kann ich hier ändern?',
-                'answer' => 'Einstellungen, die für den gesamten Admin-Bereich oder die gesamte Website gelten, etwa der Name der Website, Sprachen und E-Mail-Angaben.',
+                'answer' => 'Wie der Admin-Bereich arbeitet, welche Bilder Seiten verwenden dürfen und was das Dashboard und die Berichte zeigen. Name, Adresse und Sprachen einer Website finden Sie unter „Websites“.',
             ],
             'visitor_impact' => [
                 'question' => 'Wirkt sich eine Änderung auf Besucherinnen und Besucher aus?',

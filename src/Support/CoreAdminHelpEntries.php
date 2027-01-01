@@ -55,7 +55,10 @@ final class CoreAdminHelpEntries
                     ),
                     new AdminHelpAnswerData(
                         (string) __('capell-admin-help::help.pages.answers.remove_page.question'),
-                        (string) __('capell-admin-help::help.pages.answers.remove_page.answer'),
+                        (string) __('capell-admin-help::help.pages.answers.remove_page.answer', [
+                            'more' => __('capell-admin::media.more'),
+                            'delete' => __('capell-admin::button.delete'),
+                        ]),
                     ),
                 ],
             ),
@@ -70,7 +73,10 @@ final class CoreAdminHelpEntries
                     ),
                     new AdminHelpAnswerData(
                         (string) __('capell-admin-help::help.page_edit.answers.publish.question'),
-                        (string) __('capell-admin-help::help.page_edit.answers.publish.answer'),
+                        (string) __('capell-admin-help::help.page_edit.answers.publish.answer', [
+                            'publish' => __('capell-admin::button.publish'),
+                            'schedule' => __('capell-admin::button.schedule'),
+                        ]),
                     ),
                     new AdminHelpAnswerData(
                         (string) __('capell-admin-help::help.page_edit.answers.change_address.question'),
@@ -93,7 +99,9 @@ final class CoreAdminHelpEntries
                 answers: [
                     new AdminHelpAnswerData(
                         (string) __('capell-admin-help::help.media.answers.upload.question'),
-                        (string) __('capell-admin-help::help.media.answers.upload.answer'),
+                        (string) __('capell-admin-help::help.media.answers.upload.answer', [
+                            'upload_files' => __('capell-admin::media.upload_files'),
+                        ]),
                     ),
                     new AdminHelpAnswerData(
                         (string) __('capell-admin-help::help.media.answers.describe_image.question'),
@@ -105,7 +113,9 @@ final class CoreAdminHelpEntries
                     ),
                     new AdminHelpAnswerData(
                         (string) __('capell-admin-help::help.media.answers.delete_used_file.question'),
-                        (string) __('capell-admin-help::help.media.answers.delete_used_file.answer'),
+                        (string) __('capell-admin-help::help.media.answers.delete_used_file.answer', [
+                            'delete_unused' => __('capell-admin::bulk_actions.media_delete_unused'),
+                        ]),
                     ),
                 ],
             ),
